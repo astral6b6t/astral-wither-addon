@@ -1,32 +1,33 @@
 {
   "schemaVersion": 1,
-  "id": "saturn-wither-bore",
+  "id": "astral-wither-addon",
   "version": "${version}",
-  "name": "Saturn Wither Bore",
-  "description": "An addon that allows you to break blocks with Withers",
+  "name": "Astral Wither Addon",
+  "description": "Logo no more",
   "authors": [
-    "xpmcll",
-    "Vulgur"
+    "Astral"
   ],
   "contact": {
-    "repo": "https://github.com/CatCod6r/saturn-wither-addon"
+    "sources": "https://github.com/astral6b6t/astral-wither-addon"
   },
-  "icon": "assets/template/icon.png",
+  "icon": "assets/wither/icon.png",
   "environment": "client",
   "entrypoints": {
     "meteor": [
-      "com.example.addon.AddonTemplate"
+      "dev.astral.wither.WitherAddon"
     ]
   },
-  "mixins": [
-    "addon-template.mixins.json"
-  ],
   "custom": {
-    "meteor-client:color": "225,25,25"
+    "meteor-client:color": "255,255,255",
+    "modmenu": {
+      "parent": {
+        "id": "meteor-client"
+      }
+    }
   },
   "depends": {
-    "java": ">=21",
-    "minecraft": ["${mc_version}"],
+    "java": ">=${jdk_version}",
+    "minecraft": "${minecraft_version}",
     "meteor-client": "*"
   }
 }

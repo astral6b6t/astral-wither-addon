@@ -1,5 +1,10 @@
-name: Publish Development Build
-on: push
+name: Publish Build
+
+on:
+  push:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -9,7 +14,7 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
         with:
-            persist-credentials: false
+          persist-credentials: false
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -17,18 +22,26 @@ jobs:
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
+          distribution: temurin
           java-version: 21
+
+      - name: Chmod gradlew
+        run: chmod +x ./gradlew
 
       - name: Build with Gradle
         run: ./gradlew build
 
+      - name: Get branch name
+        id: branch
+        run: |
+          echo "name=$(echo ${GITHUB_REF#refs/heads/} | tr '/' '-')" >> $GITHUB_OUTPUT
+
       - name: Release
         uses: marvinpinto/action-automatic-releases@latest
         with:
-          repo_token: '${{ secrets.RELEASE_TOKEN }}'
-          automatic_release_tag: snapshot
-          prerelease: true
-          title: Dev Build
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          automatic_release_tag: snapshot-${{ steps.branch.outputs.name }}
+          prerelease: false
+          title: Release ${{ steps.branch.outputs.name }}
           files: |
             ./build/libs/*.jar
