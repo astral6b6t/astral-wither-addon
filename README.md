@@ -1,13 +1,18 @@
-# WitherBore
-Break blocks with withers
+# Astral Wither Addon
 
-## Prerequisites
-1. Make sure you have enough egaps on you and in your hotbar
-2. Enable AutoEat + AutoGap so you stay healthy :D
-3. Have ElytraFly enabled.
-4. Have both an empty hand and a sword in your hotbar
-5. Acknowledge you will die AFKing for a while
-6. Keybind the module so you can easily turn it off if the wither gets stuck on the roof
+Meteor Client addon to make logos dissapear
 
-## How to use
-Hit a wither (or multiple!) below 40% health, hover around height limit with ElytraFly in open air next to the sky logo you want to break, and enable the addon.
+## Branches
+- [26.X](https://github.com/astral6b6t/astral-wither-addon/tree/26.X) (tested on 26.1.2)
+- [1.21.X](https://github.com/astral6b6t/astral-wither-addon/tree/1.21.X) (tested on 1.21.4) (original version)
+
+# Installation
+- Install the addon from [GitHub Releases](https://github.com/astral6b6t/astral-wither-addon/releases) for your version of Minecraft.
+
+## Usage
+- Configure the module settings to what is required for the logo.
+- Spawn a wither (or multiple) and hit it until it's health is below the **Wither Health Target** threshold (40% by default, must be <=50% for it to work).
+- Enable Wither Bore and AutoEat/AutoGap modules.
+
+> [!TIP]  
+> Boring will be more efficient with multiple withers!
