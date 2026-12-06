@@ -16,3 +16,7 @@ Meteor Client addon to make logos dissapear
 
 > [!TIP]  
 > Boring will be more efficient with multiple withers!
+
+## Issues
+- If you find any issues with the addon, please report them!
+- You might find some compatibility issues with the branches as they support a wide range of versions (especially the 1.21.X branch), if your version does not work then please also report the issue.
