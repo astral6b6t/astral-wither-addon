@@ -14,11 +14,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
@@ -290,7 +288,6 @@ public class WitherBore extends Module {
                 && mc.player.getAttackStrengthScale(0.5f) >= cooldownThreshold.get()) {
                 for (WitherBoss wither : auraTargets) {
                     mc.gameMode.attack(mc.player, wither);
-                    mc.player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, true);
                     mc.player.resetAttackStrengthTicker();
                     break;
                 }
@@ -302,7 +299,6 @@ public class WitherBore extends Module {
             if (!healWindow && !currentlyMining && (!holdingSword || cooldownReady)) {
                 for (WitherBoss wither : auraTargets) {
                     mc.gameMode.attack(mc.player, wither);
-                    mc.player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, true);
                     if (holdingSword) {
                         mc.player.resetAttackStrengthTicker();
                         break;
@@ -617,7 +613,6 @@ public class WitherBore extends Module {
         }
 
         mc.gameMode.continueDestroyBlock(miningBlock, miningFace);
-        mc.player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, true);
 
         if (mc.level.getBlockState(miningBlock).isAir()) {
             cancelMining();
