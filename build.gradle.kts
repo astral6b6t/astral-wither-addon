@@ -33,7 +33,7 @@ tasks {
     processResources {
         val propertyMap = mapOf(
             "version" to project.version,
-            "mc_version" to project.property("minecraft_version"),
+            "mc_version" to ">=1.21.1 <26.1",
         )
 
         inputs.properties(propertyMap)
