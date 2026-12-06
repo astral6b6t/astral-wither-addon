@@ -1,0 +1,39 @@
+name: Bug Report
+description: File a bug report.
+title: "[Bug]: "
+labels: ["bug"]
+assignees:
+  - alxuk
+type: bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to fill out this bug report!
+  - type: input
+    id: mc-version
+    attributes:
+      label: Minecraft Version
+      description: What Minecraft version were you using?
+      placeholder: ex. 26.1.2
+    validations:
+      required: true
+  - type: dropdown
+    id: addon-version
+    attributes:
+      label: Addon Version
+      description: What version of the addon were you using?
+      options:
+        - 26.X
+        - 1.21.X
+      default: 0
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: Issue
+      description: What was the issue? (Also include the crash log if the game crashed!)
+      placeholder: The game crashed!
+    validations:
+      required: true
