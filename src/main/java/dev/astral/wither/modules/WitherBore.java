@@ -1,6 +1,6 @@
-package com.example.addon.modules;
+package dev.astral.wither.modules;
 
-import com.example.addon.AddonTemplate;
+import dev.astral.wither.WitherAddon;
 import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.settings.*;
 import meteordevelopment.meteorclient.systems.modules.Module;
@@ -168,7 +168,7 @@ public class WitherBore extends Module {
     private float serverYaw = 0f;
 
     public WitherBore() {
-        super(AddonTemplate.CATEGORY, "wither-bore", "Breaks blocks using withers");
+        super(WitherAddon.CATEGORY, "wither-bore", "Breaks blocks using withers");
     }
 
     @Override
