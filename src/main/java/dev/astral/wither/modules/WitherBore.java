@@ -96,9 +96,9 @@ public class WitherBore extends Module {
     private final Setting<Integer> heightLimit = sgPathfind.add(new IntSetting.Builder()
         .name("target-height")
         .description("The bore-line Y level")
-        .defaultValue(319)
+        .defaultValue(320)
         .min(100)
-        .max(319)
+        .max(320)
         .build()
     );
 
